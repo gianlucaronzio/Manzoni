@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alessandro Manzoni — Guida Letteraria</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f5edd6;
+    --parchment-dark: #e8d9b5;
+    --ink: #1a1209;
+    --ink-light: #3d2b0e;
+    --burgundy: #7a1e2e;
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --warm-gray: #8a7860;
+    --cream: #faf6ec;
+    --sepia: #5c3d1e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background-color: var(--parchment);
+    color: var(--ink);
+    min-height: 100vh;
+    background-image: radial-gradient(ellipse at 20% 0%, rgba(122,30,46,0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 100%, rgba(184,134,11,0.08) 0%, transparent 50%);
+  }
+  header {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--ink-light) 100%);
+    color: var(--parchment);
+    text-align: center;
+    padding: 3rem 2rem 2.5rem;
+    border-bottom: 4px solid var(--gold);
+  }
+  header .dates { font-style: italic; color: var(--gold-light); font-size: 1.1rem; letter-spacing: 3px; margin-bottom: 0.5rem; }
+  header h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: 2px; line-height: 1.1; }
+  header h1 span { color: var(--gold-light); display: block; font-size: 0.55em; font-weight: 400; font-style: italic; letter-spacing: 4px; margin-top: 0.3rem; }
+  header .subtitle { margin-top: 1rem; color: var(--parchment-dark); opacity: 0.8; letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; }
+  .ornament { color: var(--gold); font-size: 1.4rem; margin: 0.5rem 0; letter-spacing: 8px; }
+  nav {
+    background: var(--ink-light);
+    border-bottom: 2px solid var(--gold);
+    display: flex; flex-wrap: wrap; justify-content: center;
+    position: sticky; top: 0; z-index: 100;
+  }
+  nav button {
+    background: none; border: none; color: var(--parchment-dark);
+    font-family: 'Crimson Pro', serif; font-size: 0.82rem; letter-spacing: 0.5px;
+    padding: 0.65rem 0.85rem; cursor: pointer; transition: all 0.2s;
+    border-right: 1px solid rgba(184,134,11,0.2); position: relative;
+  }
+  nav button:last-child { border-right: none; }
+  nav button:hover, nav button.active { background: var(--burgundy); color: var(--gold-light); }
+  nav button.active::after { content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:6px; height:3px; background:var(--gold-light); border-radius:2px 2px 0 0; }
+  main { max-width: 880px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .section { display: none; animation: fadeIn 0.4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; color: var(--burgundy); margin-bottom: 0.3rem; line-height: 1.2; }
+  .section-lead { font-style: italic; color: var(--warm-gray); font-size: 1.1rem; margin-bottom: 1.5rem; padding-left: 1rem; border-left: 3px solid var(--gold); }
+  .divider { border: none; border-top: 1px solid var(--parchment-dark); margin: 1.8rem 0; }
+  p { line-height: 1.85; font-size: 1.08rem; margin-bottom: 1rem; color: var(--ink); }
+  h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--sepia); margin: 1.5rem 0 0.5rem; font-style: italic; }
+  h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--burgundy); margin: 1.2rem 0 0.3rem; font-weight: 700; }
+  .quote-block { background: var(--cream); border-left: 4px solid var(--burgundy); border-radius: 0 8px 8px 0; padding: 1.2rem 1.5rem; margin: 1.5rem 0; font-style: italic; font-size: 1.05rem; color: var(--ink-light); position: relative; }
+  .quote-block::before { content: '❝'; position: absolute; top: -0.5rem; left: 0.8rem; font-size: 2rem; color: var(--burgundy); opacity: 0.3; font-style: normal; line-height: 1; }
+  .quote-attr { display: block; text-align: right; font-size: 0.88rem; color: var(--warm-gray); margin-top: 0.5rem; font-style: normal; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .card { background: var(--cream); border: 1px solid var(--parchment-dark); border-top: 3px solid var(--burgundy); border-radius: 4px; padding: 1.2rem; transition: transform 0.2s, box-shadow 0.2s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(26,18,9,0.12); }
+  .card h4 { margin-top: 0; font-size: 1rem; }
+  .card p { font-size: 0.95rem; margin-bottom: 0; }
+  .highlight-box { background: linear-gradient(135deg, var(--cream), var(--parchment-dark)); border: 1px solid var(--gold); border-radius: 6px; padding: 1.3rem 1.5rem; margin: 1.5rem 0; }
+  .highlight-box strong { color: var(--burgundy); }
+  .critical-box { background: #fdf0ef; border: 1px solid var(--burgundy); border-left: 5px solid var(--burgundy); border-radius: 0 6px 6px 0; padding: 1.3rem 1.5rem; margin: 1.5rem 0; }
+  .critical-box h4 { color: var(--burgundy); margin-top: 0; }
+  .critical-box p { font-size: 1rem; margin-bottom: 0.5rem; }
+  /* TIMELINE */
+  .timeline { padding: 0.5rem 0; }
+  .timeline-item { display: flex; gap: 1.2rem; margin-bottom: 1.2rem; position: relative; }
+  .timeline-item::before { content:''; position:absolute; left:2.3rem; top:2rem; bottom:-1.2rem; width:1px; background:var(--parchment-dark); }
+  .timeline-item:last-child::before { display: none; }
+  .timeline-year { flex-shrink:0; width:4.6rem; background:var(--burgundy); color:var(--parchment); font-family:'Playfair Display',serif; font-size:0.8rem; font-weight:700; text-align:center; padding:0.35rem 0.4rem; border-radius:3px; height:fit-content; letter-spacing:0.5px; }
+  .timeline-text { font-size: 1rem; line-height: 1.6; }
+  .timeline-text strong { color: var(--sepia); }
+  /* PERSONAGGIO CARD CON IMMAGINE */
+  .char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.2rem; margin: 1.5rem 0; }
+  .char-card { background: var(--cream); border: 1px solid var(--parchment-dark); border-radius: 6px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+  .char-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(26,18,9,0.14); }
+  .char-img { width: 100%; height: 160px; object-fit: contain; background: #e8dcc8; border-bottom: 2px solid var(--gold); display: block; padding: 4px; }
+  .char-img-placeholder { width: 100%; height: 160px; background: linear-gradient(135deg, #e8dcc8, #d4c49a); border-bottom: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: var(--warm-gray); }
+  .char-body { padding: 0.9rem; }
+  .char-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--burgundy); margin-bottom: 0.3rem; }
+  .char-role { font-size: 0.8rem; color: var(--warm-gray); font-style: italic; margin-bottom: 0.5rem; letter-spacing: 0.3px; }
+  .char-desc { font-size: 0.92rem; line-height: 1.55; color: var(--ink); }
+  .char-caption { font-size: 0.72rem; color: var(--warm-gray); margin-top: 0.5rem; font-style: italic; border-top: 1px solid var(--parchment-dark); padding-top: 0.4rem; }
+  /* TABELLA */
+  .comparison-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.97rem; }
+  .comparison-table th { background: var(--ink-light); color: var(--gold-light); font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; padding: 0.8rem 1rem; text-align: left; border: 1px solid var(--ink); }
+  .comparison-table th:first-child { width: 22%; }
+  .comparison-table td { padding: 0.7rem 1rem; border: 1px solid var(--parchment-dark); vertical-align: top; line-height: 1.55; }
+  .comparison-table tr:nth-child(even) td { background: var(--cream); }
+  .comparison-table tr:nth-child(odd) td { background: #fff; }
+  .comparison-table .row-label { background: var(--parchment-dark) !important; font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem; color: var(--sepia); font-weight: 600; }
+  /* QUIZ */
+  .quiz-container { background: var(--cream); border: 1px solid var(--parchment-dark); border-radius: 8px; padding: 2rem; margin-top: 1rem; }
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem; }
+  .quiz-progress { font-family:'Playfair Display',serif; color:var(--warm-gray); font-style:italic; font-size:0.95rem; }
+  .quiz-score-track { background:var(--parchment-dark); border-radius:20px; height:6px; flex:1; min-width:100px; max-width:200px; overflow:hidden; }
+  .quiz-score-fill { height:100%; background:var(--burgundy); border-radius:20px; transition:width 0.5s ease; }
+  .quiz-question { font-family:'Playfair Display',serif; font-size:1.18rem; font-weight:600; color:var(--ink); margin-bottom:1.5rem; line-height:1.5; }
+  .quiz-options { display:flex; flex-direction:column; gap:0.7rem; }
+  .quiz-option { background:white; border:2px solid var(--parchment-dark); border-radius:6px; padding:0.85rem 1.1rem; cursor:pointer; transition:all 0.2s; font-family:'Crimson Pro',serif; font-size:1.05rem; text-align:left; color:var(--ink); }
+  .quiz-option:hover:not(:disabled) { border-color:var(--burgundy); background:#fdf8f0; }
+  .quiz-option.correct { border-color:#4a7c59; background:#edf7f0; color:#2d5a3d; }
+  .quiz-option.wrong { border-color:#c0392b; background:#fdf0ef; color:#7a1e2e; }
+  .quiz-option:disabled { cursor:default; }
+  .quiz-feedback { margin-top:1rem; padding:0.8rem 1rem; border-radius:5px; font-size:1rem; min-height:2.5rem; font-style:italic; color:var(--warm-gray); }
+  .quiz-feedback.correct { background:#edf7f0; color:#2d5a3d; }
+  .quiz-feedback.wrong { background:#fdf0ef; color:#7a1e2e; }
+  .quiz-nav { display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem; gap:1rem; }
+  .btn { font-family:'Crimson Pro',serif; font-size:1rem; padding:0.7rem 1.5rem; border:none; border-radius:4px; cursor:pointer; transition:all 0.2s; letter-spacing:0.3px; }
+  .btn-primary { background:var(--burgundy); color:var(--parchment); }
+  .btn-primary:hover { background:#5e1723; }
+  .btn-secondary { background:var(--parchment-dark); color:var(--ink-light); }
+  .btn-secondary:hover { background:#d4c49a; }
+  .btn:disabled { opacity:0.4; cursor:default; }
+  .quiz-result { text-align:center; padding:2rem 1rem; display:none; }
+  .quiz-result.show { display:block; }
+  .result-score { font-family:'Playfair Display',serif; font-size:4rem; font-weight:900; color:var(--burgundy); line-height:1; }
+  .result-score span { font-size:1.5rem; color:var(--warm-gray); }
+  .result-msg { font-family:'Playfair Display',serif; font-style:italic; font-size:1.3rem; margin:0.8rem 0; color:var(--ink-light); }
+  .result-grade { display:inline-block; background:var(--burgundy); color:var(--parchment); font-family:'Playfair Display',serif; font-size:1.1rem; padding:0.5rem 1.5rem; border-radius:30px; margin:0.8rem 0; letter-spacing:1px; }
+  .result-details { font-size:1rem; color:var(--warm-gray); margin-top:0.5rem; }
+  /* ATTI ADELCHI */
+  .act-block { background: var(--cream); border-left: 4px solid var(--gold); padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
+  .act-label { font-family:'Playfair Display',serif; font-size:0.85rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:2px; margin-bottom:0.3rem; }
+  @media(max-width:600px){
+    nav button { font-size:0.72rem; padding:0.55rem 0.55rem; }
+    main { padding:1.5rem 1rem 3rem; }
+    .quiz-container { padding:1.2rem; }
+    .comparison-table th, .comparison-table td { padding: 0.5rem 0.6rem; font-size: 0.88rem; }
+    .char-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="dates">Milano, 1785 — 1873</div>
+  <h1>Alessandro Manzoni<span>Letteratura Italiana — Classe IV Liceo</span></h1>
+  <div class="ornament">✦ ✦ ✦</div>
+  <p class="subtitle">Una guida completa al pensiero, alle opere e all'eredità</p>
+</header>
+
+<nav id="mainNav">
+  <button class="active" onclick="showSection('vita')">La Vita</button>
+  <button onclick="showSection('pensiero')">Il Pensiero</button>
+  <button onclick="showSection('temi')">Temi Chiave</button>
+  <button onclick="showSection('adelchi')">Adelchi</button>
+  <button onclick="showSection('promessi')">I Promessi Sposi</button>
+  <button onclick="showSection('fermolucia')">Fermo e Lucia</button>
+  <button onclick="showSection('romanzo')">Romanzo Storico</button>
+  <button onclick="showSection('lingua')">La Lingua</button>
+  <button onclick="showSection('scopo')">Scopo Letteratura</button>
+  <button onclick="showSection('lettera')">Lettera a D'Azeglio</button>
+  <button onclick="showSection('illuminismo')">Illuminismo</button>
+  <button onclick="showSection('quiz')">Quiz ✦</button>
+</nav>
+
+<main>
+
+<!-- LA VITA -->
+<div id="vita" class="section active">
+  <p class="section-title">La Vita di Alessandro Manzoni</p>
+  <p class="section-lead">Una biografia tra fede, impegno civile e rivoluzione letteraria</p>
+  <div class="timeline">
+    <div class="timeline-item"><div class="timeline-year">1785</div><div class="timeline-text"><strong>Nascita a Milano</strong> il 7 marzo. Figlio illegittimo di Giulia Beccaria e Pietro Manzoni. La madre è figlia del celebre illuminista Cesare Beccaria.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1791–97</div><div class="timeline-text"><strong>Educazione nei collegi religiosi</strong> di Merate e Lugano. L'atmosfera claustrale è opprimente, ma Manzoni approfondisce la letteratura classica e italiana.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1805</div><div class="timeline-text"><strong>Trasferimento a Parigi</strong> dalla madre. Frequenta i circoli illuministi e gli Idéologues: Cabanis, Fauriel, Degérando. Periodo di scetticismo religioso.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1808</div><div class="timeline-text"><strong>Matrimonio con Enrichetta Blondel</strong>, giovane calvinista svizzera. Nel 1810 la coppia si converte al cattolicesimo: punto di svolta radicale nella vita e nella poetica di Manzoni.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1812–15</div><div class="timeline-text"><strong>Gli Inni Sacri</strong>: raccolta di liriche religiose (La Resurrezione, Il Nome di Maria, Il Natale, La Passione, La Pentecoste). Progetto di dodici inni, solo cinque compiuti.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1815–22</div><div class="timeline-text"><strong>Le tragedie storiche</strong>: Il Conte di Carmagnola (1820) e Adelchi (1822). Polemiche con i classicisti francesi per la rottura delle unità aristoteliche.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1821</div><div class="timeline-text"><strong>«Marzo 1821»</strong> e <strong>«Il Cinque Maggio»</strong>, in occasione della morte di Napoleone. Quest'ultima diventa una delle odi più celebrate del Romanticismo italiano.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1821–23</div><div class="timeline-text"><strong>Fermo e Lucia</strong>: prima stesura del romanzo, completata nel settembre 1823. Più lunga e sperimentale della versione definitiva, resterà inedita fino al Novecento.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1827</div><div class="timeline-text"><strong>Prima edizione dei Promessi Sposi</strong> («ventisettana»). Inizia subito la revisione linguistica che lo impegnerà per oltre vent'anni.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1833–45</div><div class="timeline-text"><strong>Anni di lutti</strong>: muoiono la moglie Enrichetta (1833), la madre Giulia (1841), sei dei dieci figli. Manzoni soffre di stati ansiosi cronici.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1840–42</div><div class="timeline-text"><strong>Edizione definitiva dei Promessi Sposi</strong> («quarantana»): testo riveduto linguisticamente, con le 400+ illustrazioni di Francesco Gonin. Include la Storia della colonna infame.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1861</div><div class="timeline-text"><strong>Senatore del Regno d'Italia</strong>. Simbolo morale del Risorgimento. Nell'ultimo periodo si occupa prevalentemente di questioni linguistiche.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1873</div><div class="timeline-text"><strong>Morte a Milano</strong> il 22 maggio. Verdi gli dedica la Messa da Requiem, eseguita il 22 maggio 1874 nel primo anniversario della morte.</div></div>
+  </div>
+</div>
+
+<!-- IL PENSIERO -->
+<div id="pensiero" class="section">
+  <p class="section-title">Il Pensiero di Manzoni</p>
+  <p class="section-lead">Cattolicesimo liberale, storicismo e impegno civile al cuore di una poetica coerente</p>
+  <p>Il pensiero di Manzoni si forma all'incrocio di tre grandi tradizioni: l'<strong>Illuminismo milanese</strong> della famiglia Beccaria, il <strong>Romanticismo europeo</strong> e il <strong>cattolicesimo giansenista</strong> di stampo francese. Dalla conversione in poi, questi elementi si fondono in una visione del mondo originale e profondamente personale.</p>
+  <h3>1. Il cattolicesimo e la Provvidenza</h3>
+  <p>Per Manzoni, la fede non è consolazione privata ma chiave di lettura della storia. Dio agisce nella realtà attraverso la Provvidenza: un disegno che gli uomini non comprendono pienamente ma che guida gli eventi verso un fine di giustizia. Questa visione non è ingenua: Manzoni registra il dolore, l'ingiustizia, la violenza del mondo storico con lucidità severa.</p>
+  <h3>2. Gli umili e la storia</h3>
+  <p>Influenzato dal pensiero cristiano e dalle idee illuministiche sulla dignità dell'uomo, Manzoni porta al centro della letteratura i <strong>senza storia</strong>: contadini, artigiani, donne. Renzo e Lucia non sono eroi epici ma persone comuni travolte dalla storia. Questa scelta è rivoluzionaria per la tradizione letteraria italiana.</p>
+  <h3>3. Verità e utilità della letteratura</h3>
+  <p>Manzoni elabora un'estetica dello «<em>utile per iscopo, vero per soggetto, interessante per mezzo</em>»: la letteratura deve essere utile (educare moralmente), vera (fondata sulla realtà storica e psicologica), interessante (capace di coinvolgere il lettore).</p>
+  <div class="card-grid">
+    <div class="card"><h4>Storicismo</h4><p>La storia è maestra di vita. Manzoni studia fonti documentarie per ricostruire l'epoca spagnola con rigore filologico.</p></div>
+    <div class="card"><h4>Giansenismo</h4><p>Senso del peccato, della grazia, della debolezza umana senza pietismo consolatorio. Eredità del cattolicesimo austero francese.</p></div>
+    <div class="card"><h4>Liberalismo</h4><p>Difesa dei diritti dei deboli, critica del dispotismo, ideale di giustizia per tutti gli strati sociali.</p></div>
+    <div class="card"><h4>Romanticismo</h4><p>Rottura delle regole classiche, primato della verità storica, attenzione al popolo, uso della lingua viva.</p></div>
+  </div>
+</div>
+
+<!-- TEMI CHIAVE -->
+<div id="temi" class="section">
+  <p class="section-title">Temi Chiave</p>
+  <p class="section-lead">Le grandi costanti che attraversano tutta l'opera di Manzoni</p>
+  <h3>La Provvidenza</h3>
+  <p>È il tema teologico e narrativo centrale. Dio non è assente dalla storia: permette il male ma lo usa come strumento di purificazione e giustizia finale. Lucia, perseguitata da Don Rodrigo, ottiene giustizia non per propria forza ma grazie a una catena di eventi guidata dalla Provvidenza.</p>
+  <h3>Il potere e i deboli</h3>
+  <p>La storia è dominata dai potenti che opprimono i deboli. Don Rodrigo, l'Innominato, i soldati lanzichenecchi: rappresentano tutte le forme di violenza istituzionale e individuale. Manzoni denuncia il sistema ma non propone rivoluzione: la salvezza viene dall'interno, dalla conversione dei potenti stessi.</p>
+  <h3>La colpa e la redenzione</h3>
+  <p>Ogni personaggio porta in sé la possibilità del male. Fra Cristoforo è un ex violento diventato frate. L'Innominato è il grande oppressore che si converte. Manzoni rifiuta la divisione manichea buoni/cattivi: anche Renzo ha debolezze (si ubriaca, cede alla collera).</p>
+  <h3>La storia come giudizio</h3>
+  <p>Il romanzo è ambientato nel Seicento ma parla del presente. La dominazione spagnola è metafora di ogni occupazione straniera. La descrizione della peste e della carestia mostra come i potenti reagiscano con cinismo ai disastri collettivi: un tema sempre attuale.</p>
+  <h3>La lingua e il popolo</h3>
+  <p>Una lingua comune è condizione necessaria per costruire una nazione e per permettere alle classi umili di accedere alla cultura. Il toscano fiorentino parlato è la soluzione perché già esiste ed è vivo, non artificiale.</p>
+  <div class="quote-block">«La storia è una guerra illustre contro il Tempo.»<span class="quote-attr">— Manzoni, Il Conte di Carmagnola, Prefazione</span></div>
+</div>
+
+<!-- ADELCHI -->
+<div id="adelchi" class="section">
+  <p class="section-title">Adelchi e il Mondo della Tragedia</p>
+  <p class="section-lead">La crisi del tragico romantico tra storia, etica e impossibilità dell'azione</p>
+
+  <h3>Il teatro di Manzoni: una rivoluzione</h3>
+  <p>Con le due tragedie — Il Conte di Carmagnola (1820) e Adelchi (1822) — Manzoni rompe con le unità classiche aristoteliche (azione, tempo, luogo), sostituendole con il principio romantico della <strong>fedeltà storica</strong> e della <strong>verità psicologica</strong>. Le tragedie non sono destinate alla rappresentazione scenica ma alla lettura: sono tragedie di pensiero.</p>
+
+  <h3>Trama dell'Adelchi — atto per atto</h3>
+
+  <div class="act-block">
+    <div class="act-label">Atto I — La crisi del regno</div>
+    <p style="margin:0;font-size:1rem">È il 773 d.C. <strong>Desiderio</strong>, re dei Longobardi, cerca di allargare il controllo sui territori pontifici per fare pressione su Carlo Magno. Suo figlio <strong>Adelchi</strong> è già proiettato verso un destino di guerra. Il re invia emissari a Roma per destabilizzare il potere papale. Sullo sfondo si delinea la figura silenziosa di <strong>Ermengarda</strong>, sorella di Adelchi, ripudiata da Carlo Magno dopo un matrimonio di convenienza politica.</p>
+  </div>
+  <div class="act-block">
+    <div class="act-label">Atto II — L'avanzata franca e il presagio di rovina</div>
+    <p style="margin:0;font-size:1rem">Carlo Magno risponde all'appello del papa e scende in Italia con l'esercito franco. Adelchi, che conosce la superiorità militare nemica, suggerisce al padre una strategia difensiva saggia: sfidare Carlo nelle Alpi. Desiderio, accecato dall'orgoglio, rifiuta. Adelchi comprende che la rovina è inevitabile. Nel convento di San Salvatore, Ermengarda si consuma nel ricordo di Carlo e nel dolore del ripudio.</p>
+  </div>
+  <div class="act-block">
+    <div class="act-label">Atto III — La morte di Ermengarda</div>
+    <p style="margin:0;font-size:1rem">Pavia è assediata dai Franchi. Ermengarda, colpita da febbre e dolore interiore, muore nel convento. Il <strong>Coro del III atto</strong> («Sparsa le trecce morbide») è la vetta lirica della tragedia: alterna il ricordo della vita con Carlo (la giovinezza, gli ornamenti, le feste) alla pace cristiana della morte. Non c'è vendetta, non c'è ribellione: solo abbandono alla volontà di Dio.</p>
+  </div>
+  <div class="act-block">
+    <div class="act-label">Atto IV — La caduta di Pavia e il coro degli italici</div>
+    <p style="margin:0;font-size:1rem">Pavia cade. Desiderio viene catturato e condotto prigioniero in Francia dove morirà in un convento. Il <strong>Coro del IV atto</strong> (il più famoso) commenta la sconfitta longobarda con amara riflessione: il popolo italico, oppresso prima dai Romani, poi dai Goti, poi dai Longobardi, non si solleva con l'arrivo dei Franchi. «Un volgo disperso repente si scosse»: è un fremito momentaneo, non una liberazione. Il destino degli italici è passare da un padrone a un altro.</p>
+  </div>
+  <div class="act-block">
+    <div class="act-label">Atto V — La morte di Adelchi</div>
+    <p style="margin:0;font-size:1rem">Adelchi combatte fino alla fine ma viene mortalmente ferito. Muore dopo una scena memorabile: incontra Carlo Magno sul campo di battaglia. I due si parlano: Adelchi dice che Carlo è il vincitore, ma che la sua vittoria non porta libertà. La morte è per Adelchi l'unica uscita onorevole dall'impossibilità di agire nella storia con giustizia.</p>
+  </div>
+
+  <div class="quote-block">«Godi; ché or puoi. La man degli estinti / e de' posteri libera sei. / Altre terre vedranno i miei / che non troveran chi li accolga.»<span class="quote-attr">— Adelchi morente a Carlo Magno, Atto V</span></div>
+
+  <h3>Il Coro del IV atto: pessimismo storico</h3>
+  <p>«Dagli atri muscosi, dai Fori cadenti…» è il coro più politicamente denso. Manzoni descrive il popolo italico come <em>servo</em> che non sa riconoscere la libertà: quando i Longobardi cadono, gli italici vengono «portati in trionfo» ma restano sottomessi. La libertà vera non è quella che i vincitori concedono: è conquista interiore. Per questo il Risorgimento trovò in questo coro un testo ambiguo: esaltante nell'immagine del popolo che «si scosse», ma amaro nel suo esito.</p>
+
+  <h3>Adelchi come personaggio tragico romantico</h3>
+  <p>Adelchi incarna il tipo dell'eroe romantico consapevole della propria <strong>impossibilità di agire</strong>: sa cosa è giusto, ma non ha gli strumenti storici per realizzarlo. Il padre è cieco, il regno è fondato sull'ingiustizia, il nemico è invincibile. Non può ribellarsi al padre né unirsi ai Franchi. L'unica coerenza possibile è la morte in battaglia: atto che non cambia la storia ma salva l'integrità morale.</p>
+
+  <div class="highlight-box"><strong>Carmagnola vs. Adelchi:</strong> Nel Carmagnola il tragico nasce dal conflitto tra un individuo virtuoso e un potere politico corrotto. Nell'Adelchi il tragico è più profondo: nasce dall'impossibilità strutturale di fare il bene nella storia. Non è un singolo potere corrotto il problema, ma la logica stessa della storia come dominio.</div>
+</div>
+
+<!-- PROMESSI SPOSI -->
+<div id="promessi" class="section">
+  <p class="section-title">I Promessi Sposi</p>
+  <p class="section-lead">Il romanzo fondatore della narrativa italiana moderna</p>
+
+  <h3>Trama essenziale</h3>
+  <p>Lombardia spagnola, 1628–1630. <strong>Renzo Tramaglino</strong> e <strong>Lucia Mondella</strong>, promessi sposi di un villaggio del Lecchese, vengono impediti dal matrimonio da <strong>Don Rodrigo</strong>. Il pavido curato <strong>Don Abbondio</strong> rifiuta di celebrare le nozze. Con l'aiuto del frate cappuccino <strong>Fra Cristoforo</strong>, i due fuggono: Lucia a Monza dalle monache (dove cade nelle mani di <strong>Gertrude</strong>), Renzo a Milano dove viene travolto dai tumulti del pane. Lucia viene rapita dall'<strong>Innominato</strong>, braccio di Don Rodrigo, ma questi si converte dopo aver incontrato il Cardinal <strong>Federigo Borromeo</strong>. La <strong>grande peste</strong> del 1630 devasta la Lombardia: Don Rodrigo muore contagiato. Renzo sopravvive, i due si ritrovano, il voto di castità di Lucia viene sciolto da Fra Cristoforo. Matrimonio finale e riflessione sul «sugo della storia».</p>
+
+  <hr class="divider">
+  <h3>I personaggi nelle illustrazioni di Francesco Gonin (1840)</h3>
+  <p style="font-size:0.92rem;color:var(--warm-gray);font-style:italic;margin-bottom:1rem">Tutte le immagini sono xilografie originali di Francesco Gonin per la «Quarantana» (1840), pubblico dominio — Wikimedia Commons.</p>
+
+  <div class="char-grid">
+    <div class="char-card">
+      <img class="char-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/I_promessi_sposi_-_Renzo.jpg/400px-I_promessi_sposi_-_Renzo.jpg" alt="Renzo Tramaglino — Gonin 1840" onerror="this.style.display='none'">
+      <div class="char-body">
+        <div class="char-name">Renzo Tramaglino</div>
+        <div class="char-role">Protagonista maschile — filatore di seta</div>
+        <div class="char-desc">Impulsivo, ingenuo, di buon cuore. Il suo percorso è di crescita morale: impara a controllare la collera, ad affidarsi alla Provvidenza. Personaggio <em>dinamico</em>.</div>
+        <div class="char-caption">Gonin, 1840 — Wikimedia Commons</div>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/I_promessi_sposi_%281840%29_039.png/400px-I_promessi_sposi_%281840%29_039.png" alt="Lucia Mondella — Gonin 1840" onerror="this.style.display='none'">
+      <div class="char-body">
+        <div class="char-name">Lucia Mondella</div>
+        <div class="char-role">Protagonista femminile</div>
+        <div class="char-desc">Umile, pia, forte nell'affidamento a Dio. Passiva nell'azione ma attiva nella preghiera. Personaggio <em>statico</em>: simbolo di purezza ideale.</div>
+        <div class="char-caption">Gonin, 1840 — Wikimedia Commons</div>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/I_promessi_sposi_%281840%29_-_Don_Abbondio.jpg/400px-I_promessi_sposi_%281840%29_-_Don_Abbondio.jpg" alt="Don Abbondio — Gonin 1840" onerror="this.style.display='none'">
+      <div class="char-body">
+        <div class="char-name">Don Abbondio</div>
+        <div class="char-role">Il curato codardo</div>
+        <div class="char-desc">Non è malvagio, ma vile: preferisce la quiete alla giustizia. Personaggio comico ma anche amaro, specchio della normalità che abdica alla responsabilità.</div>
+        <div class="char-caption">Gonin, 1840 — Wikimedia Commons</div>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/I_promessi_sposi_%281840%29_-_fra_Cristoforo.jpg/400px-I_promessi_sposi_%281840%29_-_fra_Cristoforo.jpg" alt="Fra Cristoforo — Gonin 1840" onerror="this.style.display='none'">
+      <div class="char-body">
+        <div class="char-name">Fra Cristoforo</div>
+        <div class="char-role">Cappuccino — ex violento convertito</div>
+        <div class="char-desc">Incarna la redenzione possibile. Coraggioso, umile, capace di sfidare i potenti in nome della giustizia cristiana. La sua storia passata è rivelata in un flash-back al cap. IV.</div>
+        <div class="char-caption">Gonin, 1840 — Wikimedia Commons</div>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/I_promessi_sposi_%281840%29_-_don_Rodrigo.jpg/400px-I_promessi_sposi_%281840%29_-_don_Rodrigo.jpg" alt="Don Rodrigo — Gonin 1840" onerror="this.style.display='none'">
+      <div class="char-body">
+        <div class="char-name">Don Rodrigo</div>
+        <div class="char-role">Antagonista — signorotto locale</div>
+        <div class="char-desc">Il potente corrotto. Funzione narrativa dell'oppressore, senza profondità psicologica. Muore di peste: la Provvidenza esegue la sua giustizia silenziosa.</div>
+        <div class="char-caption">Gonin, 1840 — Wikimedia Commons</div>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/I_promessi_sposi_%281840%29_-_Innominato.jpg/400px-I_promessi_sposi_%281840%29_-_Innominato.jpg" alt="L'Innominato — Gonin 1840" onerror="this.style.display='none'">
+      <div class="char-body">
+        <div class="char-name">L'Innominato</div>
+        <div class="char-role">Il grande oppressore convertito</div>
+        <div class="char-desc">Personaggio più complesso del romanzo: la sua crisi notturna prima della conversione è il vertice psicologico dell'opera. Il nome non viene mai rivelato.</div>
+        <div class="char-caption">Gonin, 1840 — Wikimedia Commons</div>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/I_promessi_sposi_%281840%29_-_la_Monaca_di_Monza.jpg/400px-I_promessi_sposi_%281840%29_-_la_Monaca_di_Monza.jpg" alt="Gertrude Monaca di Monza — Gonin 1840" onerror="this.style.display='none'">
+      <div class="char-body">
+        <div class="char-name">Gertrude (Monaca di Monza)</div>
+        <div class="char-role">Nobile forzata al velo</div>
+        <div class="char-desc">Vittima e carnefice: forzata dai genitori al convento, diventa complice del male. Figura di grande potenza tragica. Nella realtà storica è Marianna de Leyva.</div>
+        <div class="char-caption">Gonin, 1840 — Wikimedia Commons</div>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/I_promessi_sposi_%281840%29_-_Federico_Borromeo.jpg/400px-I_promessi_sposi_%281840%29_-_Federico_Borromeo.jpg" alt="Cardinal Federigo Borromeo — Gonin 1840" onerror="this.style.display='none'">
+      <div class="char-body">
+        <div class="char-name">Cardinal Federigo Borromeo</div>
+        <div class="char-role">Arcivescovo di Milano</div>
+        <div class="char-desc">Figura ideale del pastore cristiano: colto, umile, coraggioso durante la peste. Catalizzatore della conversione dell'Innominato. Personaggio storico reale.</div>
+        <div class="char-caption">Gonin, 1840 — Wikimedia Commons</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h3>La Provvidenza nel romanzo</h3>
+  <p>La Provvidenza è il vero protagonista invisibile del romanzo. Non interviene con miracoli clamorosi ma attraverso la catena ordinaria degli eventi: la peste che uccide Don Rodrigo, la conversione dell'Innominato innescata da un'insonnia, l'incontro fortuito di Renzo con il mercante di seta. Manzoni mostra che il piano provvidenziale usa anche il male come strumento di bene finale. Questa visione ha diviso profondamente la critica: Gramsci la legge come ideologia conservatrice; altri la vedono come critica radicale al potere dei forti.</p>
+
+  <hr class="divider">
+
+  <h3>Il «sugo della storia» — analisi critica</h3>
+  <p>Nell'ultimo capitolo del romanzo, Renzo e Lucia traggono la morale delle loro vicende. Manzoni, con un movimento narrativo preciso, si defilà e lascia parlare i personaggi stessi. Il «sugo» che i due estraggono è minimalista: i guai vengono anche senza colpa propria, e la fiducia in Dio li rende sopportabili. Non si parla di giustizia, di lotta, di cambiamento sociale.</p>
+
+  <div class="critical-box">
+    <h4>📌 Lettura 1 — Il sugo come ironia manzoniana</h4>
+    <p>La critica più avvertita (Ezio Raimondi, Cesare De Michelis) sottolinea che Manzoni non propone questa morale come propria, ma la attribuisce consapevolmente a Renzo e Lucia, personaggi di cultura limitata. La voce narrante si congeda con una punta d'ironia («se questo ragionamento vi par poco concludente»): l'autore sa che la morale è «povera» e la relativizza. Il sugo appartiene ai personaggi, non a Manzoni.</p>
+  </div>
+  <div class="critical-box">
+    <h4>📌 Lettura 2 — La critica gramsciana: rassegnazione e ideologia</h4>
+    <p>Antonio Gramsci, nei Quaderni del carcere, formula la critica più radicale: Manzoni propone un modello in cui gli oppressi si salvano non lottando ma affidandosi alla Provvidenza. Questa visione — sostiene Gramsci — è espressione dell'egemonia culturale cattolica e borghese: consolida lo status quo, depotenzia la protesta sociale, trasforma la rassegnazione in virtù. Il romanzo insegna ai poveri a sopportare, non a ribellasi.</p>
+  </div>
+  <div class="critical-box">
+    <h4>📌 Lettura 3 — Il sugo e l'utopia negativa</h4>
+    <p>Una terza via interpretativa (Pasolini, Sciascia) legge il «sugo» come una confessione dell'insufficienza della soluzione proposta. Manzoni è troppo lucido per credere davvero che la Provvidenza sistemi tutto: la peste non uccide solo Don Rodrigo, uccide migliaia di innocenti; il matrimonio finale è consumato «fuori terra», lontano dal paese d'origine. La storia non torna a posto: i protagonisti scappano e si adattano. Il «sugo» è dunque più disperato che rassicurante.</p>
+  </div>
+  <div class="critical-box">
+    <h4>📌 Lettura 4 — La posizione di Manzoni tra storia e fede</h4>
+    <p>In una prospettiva teologica coerente con il pensiero manzoniano, il sugo non nega la lotta ma la ricontestualizza: la giustizia umana è parziale e corruttibile; solo quella divina è integrale. Questo non significa rassegnarsi al male (Fra Cristoforo sfida Don Rodrigo, il cardinale affronta la peste), ma accettare che la storia umana non porta con sé la redenzione finale. Il sugo è escatologico: la vera giustizia è al di là della storia, non dentro di essa.</p>
+  </div>
+  <div class="highlight-box"><strong>Sintesi per il liceo:</strong> Il «sugo della storia» è una delle conclusioni più discusse della letteratura italiana. La sua forza non sta nell'essere una risposta semplice, ma nel riassumere in pochissime righe la tensione centrale del romanzo: tra il male reale della storia e la speranza di una giustizia che la trascende. Qualunque interpretazione si scelga, il «sugo» invita a non accontentarsi di risposte facili.</div>
+
+  <div class="highlight-box" style="margin-top:1rem"><strong>Struttura narrativa:</strong> 38 capitoli + introduzione fittizia del «manoscritto secentesco». Il narratore è onnisciente, ironico, spesso interventista. L'ironia manzoniana è lo strumento principale per giudicare i personaggi senza giudizio esplicito.</div>
+</div>
+
+<!-- FERMO E LUCIA -->
+<div id="fermolucia" class="section">
+  <p class="section-title">Fermo e Lucia</p>
+  <p class="section-lead">La prima stesura del romanzo: un'opera diversa, non solo una bozza</p>
+
+  <p>Tra il 1821 e il 1823 Manzoni redige la prima versione completa del suo romanzo, intitolata <strong>Fermo e Lucia</strong> (o <em>Gli Sposi Promessi</em>). L'opera è suddivisa in quattro tomi. Non si tratta di una semplice bozza: è un romanzo autonomo, con scelte strutturali, linguistiche e narrative proprie. Manzoni la rimaneggiò profondamente per giungere alla «ventisettana» (1827) e poi alla «quarantana» (1840). Il manoscritto rimase inedito fino al 1915 (edizione parziale) e al 1954 (edizione completa).</p>
+
+  <h3>Differenze principali: tabella sinottica</h3>
+
+  <div style="overflow-x:auto">
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Aspetto</th>
+        <th>Fermo e Lucia (1821–23)</th>
+        <th>I Promessi Sposi (1840)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="row-label">Nome dei protagonisti</td>
+        <td><strong>Fermo</strong> Spolino e <strong>Lucia</strong> (uguale)</td>
+        <td><strong>Renzo</strong> Tramaglino e <strong>Lucia</strong> Mondella</td>
+      </tr>
+      <tr>
+        <td class="row-label">Struttura</td>
+        <td>4 tomi, struttura più episodica e slegata. Digressioni lunghissime (es. saggio sulla Colonna Infame integrato nella narrazione)</td>
+        <td>38 capitoli, struttura compatta e unitaria. La Storia della colonna infame diventa appendice autonoma</td>
+      </tr>
+      <tr>
+        <td class="row-label">Lingua</td>
+        <td>Misto indigesto di lombardismi, latinismi, francesismi, toscano letterario. Manzoni stesso la definisce «un pasticcio»</td>
+        <td>Fiorentino colto contemporaneo, frutto della «risciacquatura in Arno». Lingua viva, unificata, accessibile</td>
+      </tr>
+      <tr>
+        <td class="row-label">Gertrude (Monaca di Monza)</td>
+        <td>Storia molto più lunga e dettagliata: quasi un romanzo nel romanzo. La vicenda di Geltrude/Marianna de Leyva occupa interi capitoli con tono da romanzo gotico-sentimentale</td>
+        <td>Episodio ridotto e condensato. Il tono diventa più sobrio, la funzione narrativa più funzionale all'insieme</td>
+      </tr>
+      <tr>
+        <td class="row-label">L'Innominato</td>
+        <td>Chiamato «il Conte del Sagrato». Figura già presente ma meno elaborata psicologicamente</td>
+        <td>L'Innominato diventa anonimo per scelta (enfasi sul tipo umano, non sull'individuo storico). La crisi notturna è più intensa e meditata</td>
+      </tr>
+      <tr>
+        <td class="row-label">Tono del narratore</td>
+        <td>Più diretto, a tratti moralistico ed esplicito. Le digressioni saggistiche interrompono spesso la narrazione</td>
+        <td>Ironia raffinata e distanziata. Il narratore giudica implicitamente, non predica. Maggiore eleganza stilistica</td>
+      </tr>
+      <tr>
+        <td class="row-label">Fermo/Renzo a Milano</td>
+        <td>Episodio del tumulto più lungo. Fermo è più politicizzato, il testo è più esplicito nel criticare l'ingiustizia sociale</td>
+        <td>Episodio più rapido. Renzo è più ingenuo e meno combattivo. L'acuta critica sociale si sposta nell'ironia narratoriale</td>
+      </tr>
+      <tr>
+        <td class="row-label">Trattamento della peste</td>
+        <td>Presente ma meno sviluppata. Mancano alcune scene fondamentali (il lazzaretto, il padre di Cecilia)</td>
+        <td>Narrazione della peste ampliata e approfondita. Il cap. della madre di Cecilia diventa uno degli episodi più famosi della letteratura italiana</td>
+      </tr>
+      <tr>
+        <td class="row-label">Don Abbondio</td>
+        <td>Presente con funzione simile, ma meno caratterizzato stilisticamente</td>
+        <td>Pienamente sviluppato come tipo comico-amaro. L'ironia sul curato è uno dei tratti più riusciti della quarantana</td>
+      </tr>
+      <tr>
+        <td class="row-label">La Colonna Infame</td>
+        <td>Digressione storica inserita all'interno della narrazione, interrompendone il ritmo</td>
+        <td>Estratta e pubblicata come testo autonomo in appendice alla quarantana (1840)</td>
+      </tr>
+      <tr>
+        <td class="row-label">Finale e «sugo»</td>
+        <td>Conclusione presente ma meno elaborata. La riflessione finale è più diretta e meno ironica</td>
+        <td>Il «sugo della storia» è formulato con precisione e ironia sottile. Il distanziamento dell'autore dai personaggi è massimo</td>
+      </tr>
+      <tr>
+        <td class="row-label">Valore filologico</td>
+        <td>Testimonia il processo creativo di Manzoni: si vedono le «cuciture» del romanzo, le intenzioni originarie, le scelte poi abbandonate</td>
+        <td>Opera compiuta e calibrata: ogni scelta è intenzionale. Il confronto con il FL illumina la strategia artistica definitiva</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Perché studiare il Fermo e Lucia?</h3>
+  <p>Il confronto tra Fermo e Lucia e I Promessi Sposi è un esercizio critico di straordinario valore. Permette di vedere Manzoni al lavoro: quali scelte fa, cosa elimina, cosa condensa, perché. La versione più lunga e «impura» del romanzo rivela le tensioni ideologiche e narrative che la quarantana ha risolto con maggiore eleganza. In particolare: il trattamento di Gertrude nel FL è più esplicitamente critico verso la famiglia nobile, mentre nei PS la critica si fa più implicita e affidata all'ironia. Questo spostamento rivela anche l'evoluzione ideologica di Manzoni tra il 1823 e il 1840.</p>
+
+  <div class="quote-block">«Ho fatto un pasticcio.»<span class="quote-attr">— Manzoni sulla lingua del Fermo e Lucia (attribuito)</span></div>
+</div>
+
+<!-- ROMANZO STORICO -->
+<div id="romanzo" class="section">
+  <p class="section-title">Il Romanzo Storico</p>
+  <p class="section-lead">Tra verità storica e invenzione narrativa: il problema della mescolanza</p>
+  <h3>Il genere e il modello scottiano</h3>
+  <p>Il romanzo storico moderno nasce con <strong>Walter Scott</strong> (Ivanhoe, 1819; Waverley, 1814). La formula scottiana prevede: ambientazione storica documentata, protagonisti inventati di estrazione media o bassa che interagiscono con figure storiche, ricostruzione accurata dei costumi e delle mentalità dell'epoca. Manzoni conosce bene Scott e lo ammira.</p>
+  <h3>La differenza manzoniana</h3>
+  <p>Manzoni sviluppa però una posizione critica rispetto al genere. Nel saggio <strong>Del romanzo storico</strong> (1850, pubblicato postumo nel 1870), sostiene che il romanzo storico è un genere ibrido e contraddittorio: mescola il vero (la storia documentata) e il verosimile (l'invenzione narrativa) in modo che il lettore non possa mai distinguerli.</p>
+  <div class="quote-block">«Il romanzo storico è un componimento in cui è impossibile far che il vero storico e il finto poetico stiano insieme senza danno dell'uno e dell'altro.»<span class="quote-attr">— Del romanzo storico</span></div>
+  <h3>L'autocritica e l'abbandono della narrativa</h3>
+  <p>Questa riflessione porta Manzoni ad abbandonare definitivamente il romanzo dopo i Promessi Sposi. Nei decenni successivi si dedica alla storia (la Storia della colonna infame) e alla linguistica. La coerenza intellettuale è tipicamente manzoniana: quando riconosce un limite teorico nel proprio lavoro, ne trae le conseguenze pratiche.</p>
+  <h3>Importanza dei Promessi Sposi come romanzo storico</h3>
+  <p>Paradossalmente, proprio il romanzo che Manzoni poi rifiuta teoricamente rimane il capolavoro del genere in Italia. La ricostruzione del Seicento lombardo è ricchissima di documenti autentici: grida spagnole, cronache della peste (Ripamonti, Tadino), atti processuali della Colonna infame. La storia «grande» (guerre, epidemie, carestie) diventa sfondo che condiziona la storia «piccola» dei protagonisti.</p>
+</div>
+
+<!-- LA LINGUA -->
+<div id="lingua" class="section">
+  <p class="section-title">Il Problema della Lingua</p>
+  <p class="section-lead">Una nazione unita ha bisogno di una lingua comune: il dibattito più acceso del Risorgimento</p>
+  <h3>Il contesto</h3>
+  <p>Nel Settecento e nell'Ottocento, l'italiano letterario è frammentato: ogni regione ha dialetto e tradizione scritti propri, la lingua letteraria toscana trecentesca (Petrarca, Boccaccio) è morta e artificiosa, la penisola non ha ancora uno stato unitario. Come costruire una lingua nazionale?</p>
+  <div class="card-grid">
+    <div class="card"><h4>Puristi / Classicisti</h4><p>La base dev'essere il toscano letterario medievale e rinascimentale, depurato dai neologismi. Lingua morta e aristocratica.</p></div>
+    <div class="card"><h4>Eclettici (Monti)</h4><p>Raccogliere il buono di tutte le varietà italiane. Soluzione debole perché non indica un modello vivo.</p></div>
+    <div class="card"><h4>Manzoni: il fiorentino parlato</h4><p>La soluzione è il fiorentino dell'uso colto contemporaneo: una lingua viva, già parlata, estendibile tramite scuola e letteratura.</p></div>
+  </div>
+  <h3>La posizione di Manzoni</h3>
+  <p>Manzoni esprime la sua posizione nel saggio <strong>Dell'unità della lingua e dei mezzi di diffonderla</strong> (1868, inviato al ministro Broglio). La proposta è concreta: adottare il fiorentino parlato colto come base dell'italiano standard e diffonderlo attraverso la scuola pubblica nazionale.</p>
+  <h3>La «risciacquatura in Arno»</h3>
+  <p>Coerentemente, Manzoni compie tra 1827 e 1840 una radicale revisione linguistica dei Promessi Sposi: elimina lombardismi, gallicismi, latinismi, forme letterarie arcaiche. Il testo viene «risciacquato nell'Arno» nella lingua viva toscana. Le differenze tra ventisettana e quarantana sono vastissime e visibili anche ai lettori non specialisti.</p>
+  <div class="quote-block">«Una lingua non è che un insieme di voci e di frasi accettate dal comune consenso dei parlanti.»<span class="quote-attr">— Dell'unità della lingua</span></div>
+</div>
+
+<!-- SCOPO LETTERATURA -->
+<div id="scopo" class="section">
+  <p class="section-title">Lo Scopo della Letteratura</p>
+  <p class="section-lead">Una poetica fondata sulla triade: Utile — Vero — Interessante</p>
+  <h3>La formula manzoniana</h3>
+  <p>Manzoni elabora nella lettera a Chauvet (1820, sul Carmagnola) e in altri testi teorici una celebre formula sulla funzione della letteratura: essa deve avere come scopo il <strong>«vero per soggetto, utile per iscopo, interessante per mezzo»</strong>.</p>
+  <div class="card-grid">
+    <div class="card"><h4>«Vero per soggetto»</h4><p>La letteratura deve rappresentare la realtà, non una realtà idealizzata. La storia, la psicologia umana, i conflitti sociali devono essere trattati con fedeltà documentaria e psicologica.</p></div>
+    <div class="card"><h4>«Utile per iscopo»</h4><p>La letteratura ha una funzione morale ed educativa. Non propaganda ma formazione del giudizio etico del lettore: renderlo capace di distinguere il bene dal male.</p></div>
+    <div class="card"><h4>«Interessante per mezzo»</h4><p>La forma deve suscitare interesse, emozione, partecipazione. La narrativa deve coinvolgere, non essere trattato filosofico. L'arte è il mezzo, non il fine.</p></div>
+  </div>
+  <h3>Critica al classicismo e al romanticismo superficiale</h3>
+  <p>La formula manzoniana critica su entrambi i fronti: il classicismo sacrifica la verità all'eleganza formale; il romanticismo sentimentale sacrifica la verità al patetico fine a sé stesso. Manzoni vuole un realismo morale: rappresentazione fedele della realtà in funzione dell'educazione del lettore.</p>
+  <h3>Il ruolo dell'ironia</h3>
+  <p>Lo strumento stilistico che più caratterizza Manzoni è l'<strong>ironia narratoriale</strong>. Il narratore commenta, ironizza, prende le distanze dai personaggi senza mai esprimere giudizio esplicito. Il lettore è invitato a ricostruire da solo il giudizio morale. Questa è la forma più raffinata dell'«utile per iscopo»: educare attraverso il mostrare, non il predicare.</p>
+</div>
+
+<!-- LETTERA D'AZEGLIO -->
+<div id="lettera" class="section">
+  <p class="section-title">La Lettera sul Romanticismo a D'Azeglio</p>
+  <p class="section-lead">Il manifesto del Romanticismo italiano moderato (1823)</p>
+  <h3>Il contesto</h3>
+  <p>Nel 1823 Massimo D'Azeglio, pittore e futuro statista piemontese, chiede a Manzoni di spiegargli le sue idee sul Romanticismo. Manzoni risponde con una lettera che diventa il più importante testo teorico del Romanticismo italiano. La lettera circolò manoscritta per anni e fu pubblicata solo nel 1846.</p>
+  <h3>Il Romanticismo «positivo»</h3>
+  <h4>Aspetti da rifiutare</h4>
+  <p>L'uso della mitologia pagana come repertorio di immagini letterarie (gli dei greci non dicono più nulla ai cristiani del XIX secolo), le unità drammatiche aristoteliche che costringono la verità storica in schemi artificiali, l'imitazione servile dei modelli antichi.</p>
+  <h4>Aspetti da affermare</h4>
+  <p>Essere storicamente fedele, rappresentare il vero anche nelle sue forme non belle o non nobili, avere uno scopo morale, essere accessibile al grande pubblico (non solo ai dotti).</p>
+  <div class="quote-block">«Il Romanticismo non è una scuola che insegna ciò che si deve fare, ma una scuola che insegna ciò che non si deve fare più.»<span class="quote-attr">— Lettera a D'Azeglio, 1823 (parafrasi)</span></div>
+  <h3>Romanticismo e fede</h3>
+  <p>Un elemento che distingue Manzoni dagli altri romantici europei è la centralità della fede cristiana. Mentre Schlegel, Novalis o il primo Foscolo usano il Medioevo cristiano come repertorio esotico, Manzoni è davvero credente: il Romanticismo cristiano non è per lui estetica ma visione del mondo.</p>
+  <div class="highlight-box"><strong>Manzoni vs. Romanticismo europeo:</strong> niente titanismo (no Byron), niente evasione nel sogno o nell'infinito (no Keats), niente culto dell'io geniale (no Foscolo). Il Romanticismo manzoniano è storico, sociale, cristiano, morale. È il Romanticismo di una nazione che deve nascere, non di un io che si afferma.</div>
+</div>
+
+<!-- ILLUMINISMO -->
+<div id="illuminismo" class="section">
+  <p class="section-title">L'Eredità dell'Illuminismo</p>
+  <p class="section-lead">Come il nipote di Beccaria porta avanti e trasforma la tradizione dei Lumi</p>
+  <h3>Manzoni e il circolo illuministico milanese</h3>
+  <p>Manzoni cresce nell'orbita intellettuale del nonno <strong>Cesare Beccaria</strong>, autore di <em>Dei delitti e delle pene</em> (1764). L'ambiente milanese frequentato da Giulia Beccaria è intriso di illuminismo: Pietro Verri, il circolo del Caffè, l'Accademia dei Pugni. Questi ambienti trasmettono al giovane Manzoni la passione per la razionalità, la critica dell'ingiustizia, la difesa dei deboli.</p>
+  <div class="card-grid">
+    <div class="card"><h4>Critica del potere</h4><p>Come i philosophes, Manzoni critica il dispotismo e l'ingiustizia sociale. La denuncia della dominazione spagnola nei PS è profondamente illuminista.</p></div>
+    <div class="card"><h4>Difesa dei deboli</h4><p>Da Beccaria eredita l'attenzione per chi è vittima del sistema giudiziario. La Colonna infame è il pendant illuminista dei PS.</p></div>
+    <div class="card"><h4>Razionalismo storico</h4><p>La ricerca documentaria, il metodo storico rigoroso, la critica delle fonti: pratiche tipicamente illuministe applicate alla narrativa.</p></div>
+    <div class="card"><h4>Utilità del sapere</h4><p>La letteratura deve servire a qualcosa: formare cittadini migliori, diffondere valori giusti. Il pragmatismo estetico è illuminista nel DNA.</p></div>
+  </div>
+  <h3>Dove Manzoni supera (e critica) l'Illuminismo</h3>
+  <p>La conversione del 1810 segna la rottura. L'Illuminismo, per Manzoni, ha fallito nel rispondere alle domande più profonde: perché esiste il male? Come si vive di fronte alla morte? La ragione da sola non basta. La Provvidenza cristiana fornisce la risposta che i Lumi non riescono a dare.</p>
+  <h3>La Colonna infame</h3>
+  <p>Il pamphlet storico allegato all'edizione del 1840 è il testo più illuministico di Manzoni: analizza con metodo razionale rigoroso il processo agli untori del 1630, dimostrando come l'ingiustizia non fosse errore individuale ma sistema. Qui l'eredità di Beccaria è esplicita e diretta.</p>
+  <div class="quote-block">«L'uomo da sé non basta a sé.»<span class="quote-attr">— Il pensiero manzoniano sulla insufficienza della ragione senza fede</span></div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <p class="section-title">Quiz di Verifica</p>
+  <p class="section-lead">Trenta domande su Manzoni e la sua opera. Buona fortuna!</p>
+  <div class="quiz-container">
+    <div id="quizBody">
+      <div class="quiz-header">
+        <div class="quiz-progress" id="quizProgress">Domanda 1 di 30</div>
+        <div style="display:flex;align-items:center;gap:0.7rem;flex:1;max-width:250px;margin-left:auto">
+          <span style="font-size:0.85rem;color:var(--warm-gray)">Punteggio:</span>
+          <div class="quiz-score-track"><div class="quiz-score-fill" id="scoreBar" style="width:0%"></div></div>
+          <span id="scoreLabel" style="font-size:0.85rem;color:var(--burgundy);font-weight:600">0/0</span>
+        </div>
+      </div>
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-nav">
+        <button class="btn btn-secondary" id="btnPrev" onclick="prevQuestion()" disabled>← Indietro</button>
+        <button class="btn btn-primary" id="btnNext" onclick="nextQuestion()" disabled>Avanti →</button>
+      </div>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <div class="ornament">✦ ✦ ✦</div>
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-msg" id="resultMsg"></div>
+      <div class="result-grade" id="resultGrade"></div>
+      <div class="result-details" id="resultDetails"></div>
+      <br>
+      <button class="btn btn-primary" onclick="resetQuiz()">Ricomincia il Quiz</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const ids = ['vita','pensiero','temi','adelchi','promessi','fermolucia','romanzo','lingua','scopo','lettera','illuminismo','quiz'];
+  const idx = ids.indexOf(id);
+  if (idx >= 0) document.querySelectorAll('nav button')[idx].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+const questions = [
+  { q: "In che anno nacque Alessandro Manzoni?", opts: ["1778","1785","1790","1798"], ans: 1, exp: "Manzoni nacque a Milano il 7 marzo 1785." },
+  { q: "Chi era il nonno materno di Manzoni?", opts: ["Pietro Verri","Ugo Foscolo","Cesare Beccaria","Giuseppe Parini"], ans: 2, exp: "La madre Giulia era figlia di Cesare Beccaria, autore di 'Dei delitti e delle pene'." },
+  { q: "In quale anno avvenne la conversione al cattolicesimo di Manzoni?", opts: ["1805","1808","1810","1815"], ans: 2, exp: "Nel 1810, dopo il matrimonio con Enrichetta Blondel, la coppia si convertì al cattolicesimo." },
+  { q: "Quale formula riassume la poetica manzoniana?", opts: ["Bello per forma, nobile per soggetto","Utile per iscopo, vero per soggetto, interessante per mezzo","Piacevole per mezzo, morale per fine","Semplice per stile, profondo per contenuto"], ans: 1, exp: "La formula è: «utile per iscopo, vero per soggetto, interessante per mezzo»." },
+  { q: "Come si chiama la prima stesura completa del romanzo manzoniano, redatta tra il 1821 e il 1823?", opts: ["Gli sposi lombardi","Fermo e Lucia","Il matrimonio impedito","I fidanzati del Lario"], ans: 1, exp: "La prima stesura completa si intitola Fermo e Lucia (detto anche Gli Sposi Promessi). Rimase inedita fino al Novecento." },
+  { q: "Qual è il nome del protagonista maschile nel Fermo e Lucia?", opts: ["Renzo","Fermo","Lorenzo","Fermo Spolino"], ans: 1, exp: "Nel Fermo e Lucia il protagonista si chiama Fermo (non Renzo come nella versione definitiva)." },
+  { q: "In quale anno venne pubblicata la prima edizione dei Promessi Sposi?", opts: ["1820","1823","1827","1840"], ans: 2, exp: "La prima edizione ('ventisettana') fu pubblicata nel 1827." },
+  { q: "Qual è la differenza principale tra la 'ventisettana' e la 'quarantana' dei Promessi Sposi?", opts: ["La trama è diversa","La 'quarantana' ha una profonda revisione linguistica verso il fiorentino","La 'ventisettana' è più lunga","La 'quarantana' ha un finale diverso"], ans: 1, exp: "Manzoni compì tra 1827 e 1840 una revisione linguistica eliminando lombardismi e arcaismi verso il fiorentino colto." },
+  { q: "Chi è Don Abbondio nei Promessi Sposi?", opts: ["Il tiranno del villaggio","Il curato che rifiuta di sposare Renzo e Lucia","Il frate che aiuta i protagonisti","Il cardinale di Milano"], ans: 1, exp: "Don Abbondio è il curato codardo che, intimidito dai bravi di Don Rodrigo, si rifiuta di celebrare il matrimonio." },
+  { q: "Chi è Fra Cristoforo?", opts: ["Un frate domenicano ex nobile","Un cappuccino ex violento convertito","Il confessore di Lucia","Il segretario del cardinale"], ans: 1, exp: "Fra Cristoforo è un cappuccino che in passato era stato un violento, convertitosi dopo aver ucciso in duello." },
+  { q: "Quale critico ha interpretato il 'sugo della storia' come ideologia conservatrice che insegna la rassegnazione ai poveri?", opts: ["Benedetto Croce","Antonio Gramsci","Francesco De Sanctis","Luigi Russo"], ans: 1, exp: "Antonio Gramsci, nei Quaderni del carcere, interpreta il 'sugo della storia' come espressione dell'egemonia culturale cattolica che depotenzia la protesta sociale." },
+  { q: "Qual è il vero nome dell'Innominato?", opts: ["Non viene rivelato nel romanzo","Francesco Borromeo","Gian Giacomo Medici","Antonio Ferrer"], ans: 0, exp: "Manzoni non rivela mai il nome dell'Innominato, lasciandolo nell'anonimato intenzionale per enfatizzare il tipo umano." },
+  { q: "Cosa spinge l'Innominato alla conversione?", opts: ["La morte di Don Rodrigo","L'incontro con il Cardinal Federigo","La preghiera di Lucia e la crisi notturna","La peste che devasta il paese"], ans: 2, exp: "La preghiera di Lucia e la profonda crisi spirituale notturna dell'Innominato, seguita dall'incontro con Federigo, causano la conversione." },
+  { q: "Di quale modello letterario si ispira Manzoni per il romanzo storico?", opts: ["Honoré de Balzac","Victor Hugo","Walter Scott","Charles Dickens"], ans: 2, exp: "Walter Scott, con romanzi come 'Ivanhoe' e 'Waverley', è il modello principale del romanzo storico europeo." },
+  { q: "Nel saggio 'Del romanzo storico', Manzoni conclude che il genere è:", opts: ["Il più adatto alla verità storica","Un genere ibrido e contraddittorio tra vero e verosimile","Il miglior modo per educare i lettori","Superiore alla tragedia classica"], ans: 1, exp: "Manzoni ritiene che il romanzo storico mescoli irrisolvibilmente il vero documentato e l'invenzione, ingannando il lettore." },
+  { q: "Chi è Gertrude nei Promessi Sposi?", opts: ["La madre di Lucia","La monaca di Monza forzata al velo dalla famiglia","La governante del Cardinal Borromeo","La sposa di Don Rodrigo"], ans: 1, exp: "Gertrude, la 'Monaca di Monza', è una nobile forzata dai genitori a prendere i voti, divenuta poi complice di crimini." },
+  { q: "Cos'è il 'sugo della storia' secondo Renzo e Lucia?", opts: ["Chi combatte vince sempre","I guai vengono per colpa altrui e vanno combattuti","Quando vengono i guai, la fiducia in Dio li raddolcisce","Solo i nobili causano sofferenza agli umili"], ans: 2, exp: "Il 'sugo' è che i guai vengono anche senza colpa propria, e che la fiducia in Dio li rende sopportabili." },
+  { q: "Qual è l'ambientazione temporale dei Promessi Sposi?", opts: ["Medioevo lombardo, XII-XIII sec.","Rinascimento fiorentino, XV sec.","Lombardia spagnola, 1628-1630","Milano napoleonica, 1796-1815"], ans: 2, exp: "Il romanzo è ambientato nella Lombardia sotto dominazione spagnola, tra il 1628 e il 1630." },
+  { q: "Quale opera teatrale di Manzoni precede l'Adelchi?", opts: ["I promessi sposi in versi","Il Conte di Carmagnola","La Pentecoste","Marzo 1821"], ans: 1, exp: "Il Conte di Carmagnola (1820) è la prima tragedia di Manzoni, precedente all'Adelchi (1822)." },
+  { q: "Chi è Ermengarda nell'Adelchi?", opts: ["La figlia dell'Innominato","La sorella di Adelchi ripudiata da Carlo Magno","La sposa di Desiderio","La figlia del Cardinal Borromeo"], ans: 1, exp: "Ermengarda è la sorella di Adelchi, ripudiata da Carlo Magno che l'aveva sposata per convenienza politica." },
+  { q: "Quale posizione difende Manzoni sulla lingua italiana?", opts: ["Il latino come lingua ufficiale colta","Il dialetto milanese per la letteratura popolare","Il toscano letterario medievale (Petrarca, Boccaccio)","Il fiorentino parlato colto come base della lingua nazionale"], ans: 3, exp: "Manzoni sostiene che la base della lingua italiana debba essere il fiorentino dell'uso colto contemporaneo, non il toscano medievale." },
+  { q: "Come si chiama il saggio linguistico di Manzoni inviato al ministro Broglio?", opts: ["Del romanzo storico","Dell'unità della lingua e dei mezzi di diffonderla","La questione della lingua","Sull'italiano moderno"], ans: 1, exp: "'Dell'unità della lingua e dei mezzi di diffonderla' (1868) è il saggio in cui Manzoni espone la sua proposta linguistica." },
+  { q: "A chi è dedicata la lettera sul Romanticismo del 1823?", opts: ["A Giacomo Leopardi","A Massimo D'Azeglio","A Vincenzo Monti","A Ugo Foscolo"], ans: 1, exp: "La lettera fu scritta in risposta a una richiesta di chiarimenti da parte di Massimo D'Azeglio." },
+  { q: "Quale tra questi elementi Manzoni indica come da rifiutare nella poetica romantica?", opts: ["La fedeltà storica","L'uso della mitologia classica nei testi moderni","La rappresentazione del popolo","L'attenzione alla psicologia dei personaggi"], ans: 1, exp: "Manzoni critica l'uso della mitologia pagana: gli dei greci sono morti e privi di senso per i lettori cristiani dell'Ottocento." },
+  { q: "La 'Storia della colonna infame' è allegata a quale edizione dei Promessi Sposi?", opts: ["La ventisettana (1827)","La quarantana (1840)","Un'edizione postuma del 1873","Non fa parte dei Promessi Sposi"], ans: 1, exp: "La 'Storia della colonna infame', analisi del processo agli untori del 1630, fu allegata all'edizione definitiva del 1840." },
+  { q: "Quale compositore dedicò un Requiem a Manzoni?", opts: ["Rossini","Verdi","Puccini","Donizetti"], ans: 1, exp: "Giuseppe Verdi compose la Messa da Requiem eseguita il 22 maggio 1874 nel primo anniversario della morte di Manzoni." },
+  { q: "Quante poesie degli Inni Sacri furono completate da Manzoni?", opts: ["Dodici","Otto","Cinque","Tre"], ans: 2, exp: "Manzoni aveva progettato dodici Inni Sacri, ma ne completò solo cinque: La Resurrezione, Il Nome di Maria, Il Natale, La Passione, La Pentecoste." },
+  { q: "Qual è il significato del 'pessimismo storico' nell'Adelchi?", opts: ["La storia progredisce verso la libertà","Il popolo italico non trova riscatto storico: ottiene solo un nuovo padrone","I Longobardi erano migliori dei Romani","Carlo Magno porta la libertà all'Italia"], ans: 1, exp: "Nel coro dell'Atto IV, Manzoni sostiene che il popolo italico oppresso non trova liberazione con la caduta dei Longobardi: ottiene solo un nuovo padrone." },
+  { q: "Cosa intende Manzoni con 'Provvidenza' nei Promessi Sposi?", opts: ["Un aiuto umano inaspettato nei momenti di bisogno","Il disegno divino che guida gli eventi verso una giustizia finale, anche attraverso il male","La fortuna casuale che premia i buoni","L'intervento diretto di Dio con miracoli visibili"], ans: 1, exp: "La Provvidenza manzoniana non è miracolistica: è il disegno di Dio che agisce attraverso eventi ordinari verso un fine di giustizia." },
+  { q: "Come si chiama, nel Fermo e Lucia, l'Innominato dei Promessi Sposi?", opts: ["Don Rodrigo il Grande","Il Conte del Sagrato","L'Oscuro","Il Signore delle Valacchie"], ans: 1, exp: "Nel Fermo e Lucia l'Innominato viene chiamato 'il Conte del Sagrato'. Manzoni nella riscrittura scelse di togliergli persino il nome per enfatizzare il tipo umano." }
+];
+
+let current = 0, answered = [], scores = [];
+
+function initQuiz() {
+  answered = new Array(questions.length).fill(null);
+  scores = new Array(questions.length).fill(null);
+  current = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('quizProgress').textContent = `Domanda ${current+1} di ${questions.length}`;
+  document.getElementById('quizQuestion').textContent = q.q;
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = `${String.fromCharCode(65+i)}. ${opt}`;
+    btn.onclick = () => selectAnswer(i);
+    if (answered[current] !== null) {
+      btn.disabled = true;
+      if (i === q.ans) btn.classList.add('correct');
+      else if (i === answered[current]) btn.classList.add('wrong');
+    }
+    opts.appendChild(btn);
+  });
+  const feedback = document.getElementById('quizFeedback');
+  if (answered[current] !== null) {
+    const correct = answered[current] === q.ans;
+    feedback.textContent = (correct ? '✓ Corretto! ' : '✗ Sbagliato. ') + q.exp;
+    feedback.className = 'quiz-feedback ' + (correct ? 'correct' : 'wrong');
+  } else {
+    feedback.textContent = '';
+    feedback.className = 'quiz-feedback';
+  }
+  document.getElementById('btnPrev').disabled = current === 0;
+  const nextBtn = document.getElementById('btnNext');
+  if (current === questions.length - 1 && answered[current] !== null) {
+    nextBtn.textContent = 'Vedi risultato →';
+    nextBtn.disabled = false;
+  } else {
+    nextBtn.textContent = 'Avanti →';
+    nextBtn.disabled = answered[current] === null;
+  }
+  updateScore();
+}
+
+function selectAnswer(i) {
+  if (answered[current] !== null) return;
+  answered[current] = i;
+  scores[current] = i === questions[current].ans ? 1 : 0;
+  renderQuestion();
+  document.getElementById('btnNext').disabled = false;
+}
+
+function nextQuestion() {
+  if (current === questions.length - 1) { showResult(); return; }
+  current++;
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (current > 0) { current--; renderQuestion(); }
+}
+
+function updateScore() {
+  const done = scores.filter(s => s !== null).length;
+  const correct = scores.filter(s => s === 1).length;
+  document.getElementById('scoreLabel').textContent = `${correct}/${done}`;
+  document.getElementById('scoreBar').style.width = done > 0 ? `${(correct/done)*100}%` : '0%';
+}
+
+function showResult() {
+  document.getElementById('quizBody').style.display = 'none';
+  const result = document.getElementById('quizResult');
+  result.classList.add('show');
+  const correct = scores.filter(s => s === 1).length;
+  const total = questions.length;
+  const pct = Math.round((correct/total)*100);
+  document.getElementById('resultScore').innerHTML = `${correct}<span>/${total}</span>`;
+  let msg, grade;
+  if (pct >= 90) { msg = "Eccellente! Sei un esperto di Manzoni."; grade = "Ottimo — 9-10/10"; }
+  else if (pct >= 75) { msg = "Molto bene! La preparazione è solida."; grade = "Buono — 7-8/10"; }
+  else if (pct >= 60) { msg = "Discreto. Ripassate i temi più complessi."; grade = "Sufficiente — 6/10"; }
+  else if (pct >= 45) { msg = "Quasi sufficiente. Serve un po' di ripasso."; grade = "Quasi suff. — 5/10"; }
+  else { msg = "Ripassate le sezioni e riprovate!"; grade = "Insufficiente — < 5/10"; }
+  document.getElementById('resultMsg').textContent = msg;
+  document.getElementById('resultGrade').textContent = grade;
+  document.getElementById('resultDetails').textContent = `${pct}% di risposte corrette`;
+}
+
+function resetQuiz() {
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizResult').classList.remove('show');
+  initQuiz();
+}
+
+initQuiz();
+</script>
+</body>
+</html>
